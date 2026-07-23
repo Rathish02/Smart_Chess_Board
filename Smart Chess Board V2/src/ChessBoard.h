@@ -3,12 +3,21 @@
 
 #include <Arduino.h>
 
+struct LastMove
+{
+    int fromRow = -1;
+    int fromCol = -1;
+    int toRow = -1;
+    int toCol = -1;
+};
+
 extern char board[8][8];
 extern bool whiteToMove;
 extern String moveHistory[200];
 extern int moveCount;
 extern bool whiteKingMoved;
 extern bool blackKingMoved;
+extern uint32_t moveCounter;
 
 extern bool whiteKingsideRookMoved;
 extern bool whiteQueensideRookMoved;
@@ -16,6 +25,7 @@ extern bool whiteQueensideRookMoved;
 extern bool blackKingsideRookMoved;
 extern bool blackQueensideRookMoved;
 
+extern LastMove lastMove;
 // Initialize chess board
 void initBoard();
 

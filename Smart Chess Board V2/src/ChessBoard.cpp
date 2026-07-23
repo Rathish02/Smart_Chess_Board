@@ -5,7 +5,9 @@
 
 char board[8][8];
 bool whiteToMove = true;
+uint32_t moveCounter = 0;
 
+LastMove lastMove;
 String moveHistory[200];
 int moveCount = 0;
 
@@ -46,6 +48,8 @@ void initBoard()
 
     blackKingsideRookMoved = false;
     blackQueensideRookMoved = false;
+
+    whiteToMove = true;
 }
 
 /** Convert row,column to square name */
@@ -82,6 +86,13 @@ void movePiece(String move)
         return;
 
     bool capture = (board[toRow][toCol] != ' ');
+
+    if(!validateTurn(fromRow,fromCol))
+    {
+        Serial.println("Not your Move");
+
+        return;
+    }
 
     /* Validate the move */
     if(!validateMove(board,fromRow,fromCol,toRow,toCol))
@@ -135,6 +146,14 @@ void movePiece(String move)
     /* Update turn */
     whiteToMove = !whiteToMove;
 
+    lastMove.fromRow = fromRow;
+    lastMove.fromCol = fromCol;
+
+    lastMove.toRow = toRow;
+    lastMove.toCol = toCol;
+
+    moveCounter++;
+    
     Serial.print("Move Executed : ");
     Serial.println(pgn);
 }
@@ -142,29 +161,52 @@ void movePiece(String move)
 /** Convert board into JSON string */
 String boardToJSON()
 {
-    String json = "[";
+    String json = "{";
 
-    for(int r=0;r<8;r++)
+    //------------------------------------------------------
+    // Board
+    //------------------------------------------------------
+
+    json += "\"board\":[";
+
+    for(int r = 0; r < 8; r++)
     {
         json += "[";
 
-        for(int c=0;c<8;c++)
+        for(int c = 0; c < 8; c++)
         {
             json += "\"";
             json += board[r][c];
             json += "\"";
 
-            if(c<7)
+            if(c < 7)
                 json += ",";
         }
 
         json += "]";
 
-        if(r<7)
+        if(r < 7)
             json += ",";
     }
 
     json += "]";
+
+    //------------------------------------------------------
+    // Last Move
+    //------------------------------------------------------
+
+    json += ",\"lastMove\":{";
+
+    json += "\"fromRow\":" + String(lastMove.fromRow) + ",";
+    json += "\"fromCol\":" + String(lastMove.fromCol) + ",";
+    json += "\"toRow\":"   + String(lastMove.toRow)   + ",";
+    json += "\"toCol\":"   + String(lastMove.toCol);
+
+    json += "}";
+
+    //------------------------------------------------------
+
+    json += "}";
 
     return json;
 }

@@ -1,6 +1,7 @@
 #include "CheckDetector.h"
 #include "MoveValidator.h"
 #include "ChessBoard.h"
+#include "GameStatus.h"
 
 /* Used to find the position of the king    */
 void findKing(char board[8][8],bool whiteKing,int &kingRow,int &kingCol)
@@ -169,5 +170,15 @@ bool checkMate(char board[8][8],bool whitePlayer)
     // No escape found
     //--------------------------------
 
+    if(whitePlayer)
+    {
+        gameResult = GameResult::BLACK_WINS;
+        gameEndReason = GameEndReason::CHECKMATE;
+    }
+    else
+    {
+        gameResult = GameResult::WHITE_WINS;
+        gameEndReason = GameEndReason::CHECKMATE;
+    }
     return true;
 }

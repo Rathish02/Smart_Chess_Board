@@ -1,0 +1,370 @@
+/*==========================================================
+    ESP32 Smart Chess Board
+    Main Style Sheet
+==========================================================*/
+
+body
+{
+    margin:0;
+
+    padding:25px;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:#312E2B;
+
+    color:#F0F0F0;
+}
+
+h1
+{
+    text-align:center;
+
+    color:#FFFFFF;
+
+    margin-bottom:30px;
+
+    font-weight:600;
+}
+
+.container
+{
+    display:flex;
+
+    justify-content:center;
+
+    align-items:flex-start;
+
+    gap:35px;
+
+    max-width:1400px;
+
+    margin:auto;
+}
+
+/*==========================================================
+    Chess Board
+==========================================================*/
+
+#board
+{
+    border-collapse:collapse;
+
+    box-shadow:0px 8px 30px rgba(0,0,0,0.35);
+
+    border-radius:8px;
+
+    overflow:hidden;
+}
+
+#board td
+{
+    position: relative;
+    width:72px;
+
+    height:72px;
+
+    text-align:center;
+
+    vertical-align:middle;
+
+    padding:0;
+}
+
+.white
+{
+    background:#F0D9B5;
+}
+
+.black
+{
+    background:#B58863;
+}
+
+#board img
+{
+    width:64px;
+
+    height:64px;
+
+    user-select:none;
+
+    pointer-events:none;
+}
+
+/*==========================================================
+    Sidebar
+==========================================================*/
+
+.sidebar
+{
+    width:330px;
+
+    background:#262421;
+
+    border-radius:10px;
+
+    padding:20px;
+
+    box-shadow:0px 8px 20px rgba(0,0,0,0.4);
+}
+
+.sidebar h2
+{
+    margin-top:0;
+
+    text-align:center;
+
+    color:#FFFFFF;
+
+    border-bottom:1px solid #444;
+
+    padding-bottom:12px;
+}
+
+/*==========================================================
+    Move History
+==========================================================*/
+
+#moveLog
+{
+    height:550px;
+
+    overflow-y:auto;
+
+    border-radius:8px;
+
+    background:#1F1D1B;
+}
+
+.moveTable
+{
+    width:100%;
+
+    border-collapse:collapse;
+
+    color:white;
+
+    font-size:17px;
+}
+
+.moveTable th
+{
+    background:#3C3935;
+
+    padding:10px;
+}
+
+.moveTable td
+{
+    padding:8px;
+
+    height:32px;
+}
+
+.moveTable tr:nth-child(even)
+{
+    background:#2D2A27;
+}
+
+.moveTable tr:hover
+{
+    background:#4A4743;
+}
+
+/*==========================================================
+    Game Result Modal
+==========================================================*/
+
+.modal
+{
+    display:none;
+
+    position:fixed;
+
+    z-index:1000;
+
+    left:0;
+    top:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,0.70);
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+.modalContent
+{
+    width:360px;
+
+    background:#262421;
+
+    border-radius:12px;
+
+    padding:30px;
+
+    text-align:center;
+
+    box-shadow:0px 10px 40px rgba(0,0,0,0.5);
+}
+
+.resultIcon
+{
+    font-size:70px;
+
+    margin-bottom:15px;
+}
+
+#resultTitle
+{
+    color:white;
+
+    margin-bottom:10px;
+}
+
+#resultReason
+{
+    color:#bbbbbb;
+
+    margin-bottom:25px;
+
+    font-size:18px;
+}
+
+.modal button
+{
+    width:160px;
+
+    height:45px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#7FA650;
+
+    color:white;
+
+    font-size:18px;
+
+    cursor:pointer;
+}
+
+.modal button:hover
+{
+    background:#95BF5B;
+}
+/*==========================================================
+    Last Move Highlight
+==========================================================*/
+
+.lastMove
+{
+    position: relative;
+}
+
+.lastMove::after
+{
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    background: rgba(255, 215, 0, 0.35);
+
+    pointer-events: none;
+}
+.white.lastMove
+{
+    background: #F6F669 !important;
+}
+
+.black.lastMove
+{
+    background: #BACA44 !important;
+}
+/*==========================================================
+    Board Coordinates
+==========================================================*/
+
+.fileLabel
+{
+    position:absolute;
+
+    bottom:3px;
+
+    right:5px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    color:rgba(0,0,0,0.65);
+
+    pointer-events:none;
+}
+
+.rankLabel
+{
+    position:absolute;
+
+    top:3px;
+
+    left:5px;
+
+    font-size:13px;
+
+    font-weight:bold;
+
+    color:rgba(0,0,0,0.65);
+
+    pointer-events:none;
+}
+.white .fileLabel,
+.white .rankLabel
+{
+    color:#B58863;
+}
+
+.black .fileLabel,
+.black .rankLabel
+{
+    color:#F0D9B5;
+}
+/*==========================================================
+    Responsive
+==========================================================*/
+
+@media(max-width:1100px)
+{
+    .container
+    {
+        flex-direction:column;
+
+        align-items:center;
+    }
+
+    .sidebar
+    {
+        width:90%;
+    }
+
+    #board td
+    {
+        width:60px;
+
+        height:60px;
+    }
+
+    #board img
+    {
+        width:52px;
+
+        height:52px;
+    }
+}

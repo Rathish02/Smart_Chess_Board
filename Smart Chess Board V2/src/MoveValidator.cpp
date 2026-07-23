@@ -333,6 +333,24 @@ bool validateCastle(char board[8][8],int fromRow,int fromCol,int toRow,int toCol
     return false;
 }
 
+bool validateTurn(int fromRow,int fromCol)
+{
+    char piece = board[fromRow][fromCol];
+   //-------------------------------------
+   // Check turn
+   //-------------------------------------
+   if(whiteToMove)
+   {
+       if(!isWhitePiece(piece))
+       return false;
+   }
+   else
+   {
+        if(!isBlackPiece(piece))
+        return false;
+   }
+    return true;
+}
 /* Function to validate a move */
 bool validateMove(char board[8][8],int fromRow,int fromCol,int toRow,int toCol)
 {
@@ -352,19 +370,7 @@ bool validateMove(char board[8][8],int fromRow,int fromCol,int toRow,int toCol)
            return false;
    }
 
-   //-------------------------------------
-   // Check turn
-   //-------------------------------------
-   if(whiteToMove)
-   {
-       if(!isWhitePiece(piece))
-       return false;
-   }
-   else
-   {
-        if(!isBlackPiece(piece))
-        return false;
-   }
+
 
     /* Validate castling */
     if(validateCastle(board,fromRow,fromCol,toRow,toCol))

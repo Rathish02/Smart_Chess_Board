@@ -13,4 +13,5 @@ bool validateMove(
         int toCol);
 bool isBlackPiece(char piece);  
 bool isWhitePiece(char piece);
+bool validateTurn(int fromRow,int fromCol);
 #endif
